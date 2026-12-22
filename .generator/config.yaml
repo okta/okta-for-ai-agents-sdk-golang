@@ -1,0 +1,79 @@
+generatorName: go
+templateDir: ./.generator/templates
+outputDir: ./okta4aa/
+gitUserId: okta
+gitRepoId: okta-for-ai-agents-sdk-golang
+versionName: v1
+goVersion: "1.24.0"
+toolchainVersion: "go1.24.5"
+additionalProperties:
+  enumClassPrefix: true
+  generateInterfaces: true
+  packageName: okta4aa
+  packageVersion: 1.0.0
+  useOneOfDiscriminatorLookup: true
+  disallowAdditionalPropertiesIfNotPresent: false
+files:
+  api_a2_a_server_registration_v2_test.go: {}
+  api_agent_gateway_registration_v2_test.go: {}
+  api_agent_gateway_server_resource_test.go: {}
+  api_agent_providers_v2_test.go: {}
+  api_agent_public_key_v2_test.go: {}
+  api_agent_registration_v2_test.go: {}
+  api_api_server_registration_v2_test.go: {}
+  api_delegation_links_v2_test.go: {}
+  api_mcp_server_registration_v2_test.go: {}
+  api_resource_connections_v2_test.go: {}
+  api_resource_server_client_auth_settings_v2_test.go: {}
+  api_resource_server_operations_test.go: {}
+  api_a2_a_server_registration_v2_crud_test.go: {}
+  api_agent_gateway_registration_v2_crud_test.go: {}
+  api_agent_gateway_server_resource_crud_test.go: {}
+  api_agent_providers_v2_crud_test.go: {}
+  api_agent_public_key_v2_crud_test.go: {}
+  api_agent_registration_v2_crud_test.go: {}
+  api_agent_schema_v2_crud_test.go: {}
+  api_api_server_registration_v2_crud_test.go: {}
+  api_delegation_links_v2_crud_test.go: {}
+  api_mcp_server_registration_v2_crud_test.go: {}
+  api_resource_connections_v2_crud_test.go: {}
+  api_resource_server_client_auth_settings_v2_crud_test.go: {}
+  api_resource_server_operations_crud_test.go: {}
+  api_test_helpers_test.go: {}
+  api_optional_params_test.go: {}
+  client_basic_test.go: {}
+  client_edge_cases_test.go: {}
+  utils_test.go: {}
+  api_a2_a_server_registration_v2_errors_test.go: {}
+  api_agent_gateway_registration_v2_errors_test.go: {}
+  api_agent_gateway_server_resource_errors_test.go: {}
+  api_agent_providers_v2_errors_test.go: {}
+  api_agent_public_key_v2_errors_test.go: {}
+  api_agent_registration_v2_errors_test.go: {}
+  api_agent_schema_v2_errors_test.go: {}
+  api_api_server_registration_v2_errors_test.go: {}
+  api_delegation_links_v2_errors_test.go: {}
+  api_error_paths_helpers_test.go: {}
+  api_mcp_server_registration_v2_errors_test.go: {}
+  api_resource_connections_v2_errors_test.go: {}
+  api_resource_server_client_auth_settings_v2_errors_test.go: {}
+  api_resource_server_operations_errors_test.go: {}
+  model_reflection_enums_test.go: {}
+  model_reflection_helpers_test.go: {}
+  model_reflection_test.go: {}
+  model_constructors_test.mustache:
+    templateType: SupportingFiles
+    destinationFilename: model_constructors_test.go
+  asset/logo.png: {}
+  cache.go: {}
+  cache_test.go: {}
+  client_debug_redact_test.go: {}
+  client_eof_retry_test.go: {}
+  client_jwt_test.go: {}
+  client_retry_test.go: {}
+  client_timeout_test.go: {}
+  configuration_test.go: {}
+  gocache.go: {}
+  noopcache.go: {}
+  proxy_test.go: {}
+  user_agent.go: {}

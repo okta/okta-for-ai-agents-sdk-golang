@@ -1,0 +1,51 @@
+{{>partial_header}}
+package {{packageName}}
+
+import (
+	"context"
+	"testing"
+
+	{{goImportAlias}} "{{gitHost}}/{{gitUserId}}/{{gitRepoId}}/{{versionName}}/{{packageName}}"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+)
+
+func Test_{{packageName}}_{{classname}}Service(t *testing.T) {
+
+	configuration, err := {{goImportAlias}}.NewConfiguration()
+	require.Nil(t, err)
+	apiClient := {{goImportAlias}}.NewAPIClient(configuration)
+
+{{#operations}}
+{{#operation}}
+	t.Run("Test {{classname}}Service {{{nickname}}}", func(t *testing.T) {
+
+		{{^pathParams}}
+		t.Skip("skip test") // remove to run test
+		{{/pathParams}}
+		{{#pathParams}}
+		{{#-first}}
+		t.Skip("skip test") // remove to run test
+
+		{{/-first}}
+		{{#isPrimitiveType}}
+		var {{paramName}} {{{dataType}}}
+		{{/isPrimitiveType}}
+		{{^isPrimitiveType}}
+		var {{paramName}} {{goImportAlias}}.{{{dataType}}}
+		{{/isPrimitiveType}}
+		{{/pathParams}}
+
+		{{#returnType}}resp, {{/returnType}}httpRes, err := apiClient.{{classname}}.{{operationId}}(context.Background(){{#pathParams}}, {{paramName}}{{/pathParams}}).Execute()
+
+		require.Nil(t, err)
+		{{#returnType}}
+		require.NotNil(t, resp)
+		{{/returnType}}
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+{{/operation}}
+{{/operations}}
+}

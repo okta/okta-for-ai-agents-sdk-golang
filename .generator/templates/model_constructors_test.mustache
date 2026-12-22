@@ -1,0 +1,37 @@
+package {{packageName}}
+
+import (
+	"testing"
+	"time"
+
+	"github.com/stretchr/testify/require"
+)
+
+// Generated from the model list: calls every plain model's New<Model>(required...) constructor
+// with a distinct sample value per required property and checks each value lands in its field.
+// Go has no runtime lookup for package-level functions, so reflection can't reach these
+// constructors; rendering them from the same model list as the models keeps the two in sync.
+// Unions (oneOf/anyOf) and enums have no such constructor and are covered by the reflection tests.
+
+func TestModels_RequiredArgConstructors(t *testing.T) {
+{{#models}}
+{{#model}}
+{{^isEnum}}
+{{^oneOf}}
+{{^anyOf}}
+	t.Run("{{classname}}", func(t *testing.T) {
+{{#requiredVars}}
+		arg_{{nameInCamelCase}} := sampleOf[{{{dataType}}}]()
+{{/requiredVars}}
+		got := New{{classname}}({{#requiredVars}}arg_{{nameInCamelCase}}{{^-last}}, {{/-last}}{{/requiredVars}})
+		require.NotNil(t, got)
+{{#requiredVars}}
+		require.Equal(t, arg_{{nameInCamelCase}}, got.{{name}})
+{{/requiredVars}}
+	})
+{{/anyOf}}
+{{/oneOf}}
+{{/isEnum}}
+{{/model}}
+{{/models}}
+}

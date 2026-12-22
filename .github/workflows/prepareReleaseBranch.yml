@@ -1,0 +1,77 @@
+name: Prepare a Release Branch
+
+on:
+  workflow_dispatch:
+
+jobs:
+  prepareReleaseBranch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Set up Go
+        uses: actions/setup-go@v2
+        with:
+          go-version-file: "go.mod"
+
+      - name: Create Branch
+        uses: peterjgrainger/action-create-branch@10c7d268152480ae859347db45dc69086cef1d9c
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          branch: "${{ github.event.inputs.branch }}"
+
+      - name: Remove v2
+        run: rm -rf governance go.mod go.sum
+
+      - name: Setup node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 22.17.0
+
+      - name: Install openapi generator
+        run: npm install @openapitools/openapi-generator-cli@2.39.0 -g
+
+      - name: Set openapi generator version
+        run: openapi-generator-cli version-manager set 7.15.0
+
+      - name: Generate go client
+        run: make generate
+
+      - name: Add Go bin to PATH
+        run: echo "$HOME/go/bin" >> $GITHUB_PATH
+
+      - run: make fmt
+
+      - run: make import
+
+      - run: cd okta4aa && mv go.mod go.sum ..
+
+      - name: Remove configuration.go
+        run: rm -f okta4aa/configuration.go
+
+      - name: Remove test folder
+        run: rm -rf okta4aa/test
+
+      - name: Update module path in go.mod
+        run: |
+          sed -i 's|module github.com/okta/okta-for-ai-agents.*|module github.com/okta/okta-for-ai-agents-sdk-golang/${{ steps.extract_version.outputs.semver }}|' go.mod          
+
+      - name: Tidy modules
+        run: go mod tidy
+
+      - name: Update version in README
+        run: |
+          if [ -f okta4aa/README.md ]; then
+            sed -i 's|okta-for-ai-agents[^/]*/v[0-9]*|okta-for-ai-agents-golang/${{ steps.extract_version.outputs.version }}|g' okta4aa/README.md
+          fi
+
+      - name: Commit generated code and version updates
+        uses: EndBug/add-and-commit@v9
+        with:
+          add: "."
+          default_author: github_actor
+          fetch: false
+          message: "Add generated code"
+          push: true

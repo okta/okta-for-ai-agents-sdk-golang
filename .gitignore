@@ -1,0 +1,6 @@
+coverage.out
+.DS_Store
+.okta
+.idea
+.okta.yaml
+.vscode
